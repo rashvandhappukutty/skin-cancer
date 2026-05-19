@@ -29,7 +29,8 @@ const InteractiveDemo = () => {
         uv_exposure: "severe"
       }));
 
-      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
+      const rawApiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
+      const apiUrl = rawApiUrl.replace(/\/$/, "");
       const response = await fetch(`${apiUrl}/predict`, {
         method: "POST",
         body: formData,
