@@ -1,0 +1,77 @@
+2026-12-02 13:03:16 | WARNING  | skinfuse.rag.clinical_assistant | Assistant produced invalid citations: D99-P99-C99
+2026-12-02 13:03:16 | INFO     | skinfuse.rag.clinical_assistant | Grounded answer: question='What does the inspection procedure require?' passages=1 cited=1 invalid=1 abstained=False latency_ms=0.92
+2026-12-02 13:03:16 | INFO     | skinfuse.rag.clinical_assistant | RAG abstention (no evidence): question='What does the inspection procedure require?' latency_ms=0.04
+2026-12-02 13:03:16 | INFO     | skinfuse.rag.clinical_assistant | RAG-off baseline: question='What does the inspection procedure require?' cited=0 abstained=False latency_ms=0.11
+2026-12-02 13:03:16 | INFO     | skinfuse.rag.clinical_assistant | Grounded answer: question='What does the inspection procedure require?' passages=1 cited=1 invalid=0 abstained=False latency_ms=0.10
+2026-12-02 13:03:16 | INFO     | skinfuse.unit_test | synthetic smoke message
+2026-12-02 13:03:16 | INFO     | skinfuse.rag.embedding_store | Reused embedding cache D:\ganapathi sir\data\embeddings.npz (186 chunks)
+2026-12-02 13:03:36 | INFO     | skinfuse.rag.embedding_store | Loading embedding model all-MiniLM-L6-v2
+2026-12-02 13:03:38 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:03:38 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:03:38 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:03:38 | INFO     | skinfuse.rag.embedding_store | No corpus at C:\Users\RASHVANDH\AppData\Local\Temp\pytest-of-RASHVANDH\pytest-7\test_empty_corpus_abstains_wit0\empty_knowledge.jsonl; store is empty
+2026-12-02 13:03:38 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:03:38 | INFO     | skinfuse.rag.embedding_store | Embedding cache stale (corpus/model changed); rebuilding index
+2026-12-02 13:03:38 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 6 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:03:38 | INFO     | skinfuse.rag.embedding_store | Reused embedding cache C:\Users\RASHVANDH\AppData\Local\Temp\pytest-of-RASHVANDH\pytest-7\test_cache_invalidated_when_co0\embeddings.npz (6 chunks)
+2026-12-02 13:03:38 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:25:46 | INFO     | skinfuse.rag.embedding_store | Reused embedding cache D:\ganapathi sir\data\embeddings.npz (186 chunks)
+2026-12-02 13:25:59 | INFO     | skinfuse.rag.embedding_store | Loading embedding model all-MiniLM-L6-v2
+2026-12-02 13:26:01 | INFO     | skinfuse.rag.clinical_assistant | RAG abstention (no evidence): question='hi' latency_ms=14458.19
+2026-12-02 13:27:20 | INFO     | skinfuse.rag.embedding_store | Reused embedding cache D:\ganapathi sir\data\embeddings.npz (186 chunks)
+2026-12-02 13:27:37 | INFO     | skinfuse.rag.embedding_store | Loading embedding model all-MiniLM-L6-v2
+2026-12-02 13:30:34 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=0.03
+2026-12-02 13:30:34 | INFO     | skinfuse.rag.assistant_router | Assistant (clinical_rag): passages=1 cited=1 latency_ms=1.02
+2026-12-02 13:30:35 | WARNING  | skinfuse.rag.clinical_assistant | Assistant produced invalid citations: D99-P99-C99
+2026-12-02 13:30:35 | INFO     | skinfuse.rag.clinical_assistant | Grounded answer: question='What does the inspection procedure require?' passages=1 cited=1 invalid=1 abstained=False latency_ms=0.78
+2026-12-02 13:30:35 | INFO     | skinfuse.rag.clinical_assistant | RAG abstention (no evidence): question='What does the inspection procedure require?' latency_ms=0.02
+2026-12-02 13:30:35 | INFO     | skinfuse.rag.clinical_assistant | RAG-off baseline: question='What does the inspection procedure require?' cited=0 abstained=False latency_ms=0.09
+2026-12-02 13:30:35 | INFO     | skinfuse.rag.clinical_assistant | Grounded answer: question='What does the inspection procedure require?' passages=1 cited=1 invalid=0 abstained=False latency_ms=0.10
+2026-12-02 13:30:35 | INFO     | skinfuse.unit_test | synthetic smoke message
+2026-12-02 13:30:35 | INFO     | skinfuse.rag.embedding_store | Reused embedding cache D:\ganapathi sir\data\embeddings.npz (186 chunks)
+2026-12-02 13:30:53 | INFO     | skinfuse.rag.embedding_store | Loading embedding model all-MiniLM-L6-v2
+2026-12-02 13:30:55 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:30:55 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:30:55 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:30:55 | INFO     | skinfuse.rag.embedding_store | No corpus at C:\Users\RASHVANDH\AppData\Local\Temp\pytest-of-RASHVANDH\pytest-8\test_empty_corpus_abstains_wit0\empty_knowledge.jsonl; store is empty
+2026-12-02 13:30:55 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:30:55 | INFO     | skinfuse.rag.embedding_store | Embedding cache stale (corpus/model changed); rebuilding index
+2026-12-02 13:30:55 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 6 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:30:55 | INFO     | skinfuse.rag.embedding_store | Reused embedding cache C:\Users\RASHVANDH\AppData\Local\Temp\pytest-of-RASHVANDH\pytest-8\test_cache_invalidated_when_co0\embeddings.npz (6 chunks)
+2026-12-02 13:30:55 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:36:14 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=15354.32
+2026-12-02 13:36:28 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=14280.07
+2026-12-02 13:36:32 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=3604.26
+2026-12-02 13:36:44 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=12304.71
+2026-12-02 13:36:44 | INFO     | skinfuse.rag.embedding_store | Reused embedding cache D:\ganapathi sir\data\embeddings.npz (186 chunks)
+2026-12-02 13:37:02 | INFO     | skinfuse.rag.embedding_store | Loading embedding model all-MiniLM-L6-v2
+2026-12-02 13:37:07 | INFO     | skinfuse.rag.assistant_router | Assistant (clinical_rag): passages=4 cited=1 latency_ms=22840.52
+2026-12-02 13:37:13 | INFO     | skinfuse.rag.assistant_router | Assistant (clinical_rag): passages=4 cited=1 latency_ms=6573.33
+2026-12-02 13:37:22 | INFO     | skinfuse.rag.assistant_router | Assistant (project_context): latency_ms=8617.68
+2026-12-02 13:37:34 | INFO     | skinfuse.rag.assistant_router | Assistant (project_context): latency_ms=11514.91
+2026-12-02 13:37:42 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=8091.38
+2026-12-02 13:37:56 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=14074.66
+2026-12-02 13:38:03 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=7602.41
+2026-12-02 13:38:11 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=7606.64
+2026-12-02 13:43:16 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=0.57
+2026-12-02 13:43:16 | INFO     | skinfuse.rag.assistant_router | Assistant (clinical_rag): passages=1 cited=1 latency_ms=1.06
+2026-12-02 13:43:18 | WARNING  | skinfuse.rag.clinical_assistant | Assistant produced invalid citations: D99-P99-C99
+2026-12-02 13:43:18 | INFO     | skinfuse.rag.clinical_assistant | Grounded answer: question='What does the inspection procedure require?' passages=1 cited=1 invalid=1 abstained=False latency_ms=0.40
+2026-12-02 13:43:18 | INFO     | skinfuse.rag.clinical_assistant | RAG abstention (no evidence): question='What does the inspection procedure require?' latency_ms=0.04
+2026-12-02 13:43:18 | INFO     | skinfuse.rag.clinical_assistant | RAG-off baseline: question='What does the inspection procedure require?' cited=0 abstained=False latency_ms=0.25
+2026-12-02 13:43:18 | INFO     | skinfuse.rag.clinical_assistant | Grounded answer: question='What does the inspection procedure require?' passages=1 cited=1 invalid=0 abstained=False latency_ms=0.12
+2026-12-02 13:43:18 | INFO     | skinfuse.unit_test | synthetic smoke message
+2026-12-02 13:43:18 | INFO     | skinfuse.rag.embedding_store | Reused embedding cache D:\ganapathi sir\data\embeddings.npz (186 chunks)
+2026-12-02 13:43:44 | INFO     | skinfuse.rag.embedding_store | Loading embedding model all-MiniLM-L6-v2
+2026-12-02 13:43:47 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:43:47 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:43:47 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:43:47 | INFO     | skinfuse.rag.embedding_store | No corpus at C:\Users\RASHVANDH\AppData\Local\Temp\pytest-of-RASHVANDH\pytest-9\test_empty_corpus_abstains_wit0\empty_knowledge.jsonl; store is empty
+2026-12-02 13:43:47 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:43:47 | INFO     | skinfuse.rag.embedding_store | Embedding cache stale (corpus/model changed); rebuilding index
+2026-12-02 13:43:47 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 6 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:43:47 | INFO     | skinfuse.rag.embedding_store | Reused embedding cache C:\Users\RASHVANDH\AppData\Local\Temp\pytest-of-RASHVANDH\pytest-9\test_cache_invalidated_when_co0\embeddings.npz (6 chunks)
+2026-12-02 13:43:47 | INFO     | skinfuse.rag.embedding_store | Built embedding index for 5 chunks (dim=512, model=fake-mini-encoder)
+2026-12-02 13:48:51 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=15395.92
+2026-12-02 13:52:27 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=2833.27
+2026-12-02 13:52:41 | INFO     | skinfuse.rag.assistant_router | Assistant (general): latency_ms=4891.81

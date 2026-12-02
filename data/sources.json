@@ -1,0 +1,42 @@
+{
+  "corpus_version": "candidate-20261202",
+  "review_status": "pending_review",
+  "sources": [
+    {
+      "doc_id": "D01",
+      "title": "Melanoma: assessment and management (NICE guideline NG14)",
+      "publisher": "NICE (National Institute for Health and Care Excellence)",
+      "url": "https://www.nice.org.uk/guidance/ng14",
+      "version": "NG14",
+      "date": "unverified",
+      "license": "See publisher terms (NICE)",
+      "review_status": "pending_review",
+      "local_path": "data/raw/D01.html",
+      "source_type": "html"
+    },
+    {
+      "doc_id": "D02",
+      "title": "Melanoma Treatment (PDQ) - Health Professional Version",
+      "publisher": "National Cancer Institute (NCI)",
+      "url": "https://www.cancer.gov/types/skin/hp/melanoma-treatment-pdq",
+      "version": "PDQ",
+      "date": "unverified",
+      "license": "See publisher terms (NCI)",
+      "review_status": "pending_review",
+      "local_path": "data/raw/D02.html",
+      "source_type": "html"
+    },
+    {
+      "doc_id": "D03",
+      "title": "What to look for: ABCDEs of melanoma",
+      "publisher": "American Academy of Dermatology (AAD)",
+      "url": "https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes",
+      "version": "Web guidance",
+      "date": "unverified",
+      "license": "See publisher terms (AAD)",
+      "review_status": "pending_review",
+      "local_path": "data/raw/D03.html",
+      "source_type": "html"
+    }
+  ]
+}

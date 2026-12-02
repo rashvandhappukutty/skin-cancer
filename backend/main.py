@@ -1,10 +1,14 @@
 import os
+import sys
 import io
 import json
+from pathlib import Path
+from typing import Any, Optional
 import numpy as np
 import cv2
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
 from PIL import Image
 from model.pipeline import SkinCancerPipeline
 from preprocessing.utils import remove_hair, normalize_image
@@ -14,10 +18,36 @@ import base64
 from dotenv import load_dotenv
 from groq import Groq
 
-load_dotenv()
+BACKEND_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BACKEND_DIR.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from core import LLMError, RetrievalError, ValidationError
+from rag.assistant_router import GeneralClinicalAssistant
+
+load_dotenv(BACKEND_DIR / ".env")
 groq_client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
 app = FastAPI(title="SKIN-FUSE AI: Skin Cancer Analyzer")
+
+_rag_assistant: Optional[GeneralClinicalAssistant] = None
+
+
+def get_rag_assistant() -> GeneralClinicalAssistant:
+    global _rag_assistant
+    if _rag_assistant is None:
+        _rag_assistant = GeneralClinicalAssistant()
+    return _rag_assistant
+
+
+class RagChatRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=4000)
+    history: list[dict[str, Any]] = Field(default_factory=list)
+    rag_enabled: bool = True
+    top_k: Optional[int] = Field(default=None, ge=1, le=20)
+    threshold: Optional[float] = Field(default=None, ge=-1.0, le=1.0)
+    prediction_context: Optional[dict[str, Any]] = None
 
 # Enable CORS
 app.add_middleware(
@@ -125,6 +155,70 @@ async def chatbot_input(data: dict = Body(...)):
     Endpoint for chatbot to send structured JSON
     """
     return {"status": "success", "received": data}
+
+
+@app.post("/rag-chat")
+def rag_chat(req: RagChatRequest):
+    """
+    General-purpose + clinical RAG assistant endpoint backed by local Ollama and clinical corpus.
+    """
+    try:
+        assistant = get_rag_assistant()
+        try:
+            result = assistant.answer(
+                req.question,
+                history=req.history,
+                rag_enabled=req.rag_enabled,
+                prediction_context=req.prediction_context,
+                top_k=req.top_k,
+                threshold=req.threshold,
+            )
+        except TypeError:
+            # Backwards-compatible fallback for mocked assistants without `history`
+            result = assistant.answer(
+                req.question,
+                rag_enabled=req.rag_enabled,
+                prediction_context=req.prediction_context,
+                top_k=req.top_k,
+                threshold=req.threshold,
+            )
+    except ValidationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except (RetrievalError, LLMError) as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    retrieval = result.retrieval
+    passages = [
+        {
+            "chunk_id": hit.chunk_id,
+            "doc_id": hit.doc_id,
+            "score": round(float(hit.score), 4),
+            "text": hit.text,
+            "page": hit.page,
+            "section": hit.section,
+            "source_title": hit.source_title,
+            "url_or_path": hit.url_or_path,
+            "review_status": hit.review_status,
+        }
+        for hit in (retrieval.passages if retrieval else [])
+    ]
+
+    return {
+        "answer": result.answer,
+        "cited_ids": result.cited_ids,
+        "valid_citations": result.valid_citations,
+        "invalid_citations": result.invalid_citations,
+        "uncited_claim_warning": result.uncited_claim_warning,
+        "abstained": result.abstained,
+        "rag_enabled": result.rag_enabled,
+        "safety_flags": result.safety_flags,
+        "model": result.model,
+        "latency_ms": round(float(result.latency_ms), 2),
+        "warnings": result.warnings,
+        "corpus_hash": retrieval.corpus_hash if retrieval else None,
+        "trace_id": retrieval.trace_id if retrieval else None,
+        "passages": passages,
+    }
 
 @app.get("/get-graphs")
 async def get_graphs():

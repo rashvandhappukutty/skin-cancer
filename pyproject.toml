@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+    "integration: cross-module integration test",
+    "requires_corpus: requires data/knowledge.jsonl built from real sources",
+    "requires_ollama: requires a running Ollama server and llama3.2",
+    "requires_checkpoint: requires the trained SKIN-FUSE checkpoint and metadata schema",
+    "slow: slow test (model or embedding download)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

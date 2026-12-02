@@ -1,0 +1,19 @@
+# SKIN-FUSE Net — Root RAG Runtime Dependencies
+#
+# Verified interpreter: Python 3.13.14 (D:\ganapathi sir\.venv)
+# See backend/requirements.txt for FastAPI/MongoDB/Groq backend dependencies.
+
+# Retrieval / corpus -------------------------------------------------------
+numpy>=2.5,<3
+sentence-transformers>=6.3,<7
+pypdf>=7.2,<8
+beautifulsoup4>=4.15,<5
+requests>=2.34,<3
+
+# API / configuration ------------------------------------------------------
+fastapi>=0.135
+pydantic>=2.0
+python-dotenv>=1.2,<2
+
+# Testing ------------------------------------------------------------------
+pytest>=9.1,<10
